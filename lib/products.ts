@@ -14,6 +14,10 @@ export const products: Product[] = [
     tone: ["#e6d7b8", "#b8935f"],
     isNew: true,
     isSignature: true,
+    options: [
+      { name: "체인 길이", choices: ["40cm", "45cm"] },
+      { name: "골드 컬러", choices: ["옐로우 골드", "화이트 골드", "로즈 골드"] },
+    ],
   },
   {
     slug: "veil-necklace",
@@ -39,6 +43,7 @@ export const products: Product[] = [
       "물결치는 라인이 손을 움직일 때마다 다른 각도로 빛을 반사합니다. 단독 착용은 물론 레이어링에도 잘 어울립니다.",
     tone: ["#e9c9c2", "#c98f7b"],
     isNew: true,
+    options: [{ name: "반지 사이즈", choices: ["9호", "10호", "11호", "12호", "13호"] }],
   },
   {
     slug: "halo-ring",

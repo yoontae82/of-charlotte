@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import JewelSwatch from "@/components/JewelSwatch";
 import ProductCard from "@/components/ProductCard";
+import ProductOptions from "@/components/ProductOptions";
 import Reveal from "@/components/Reveal";
 import { getCategory } from "@/lib/categories";
 import { formatPrice, getProduct, getProductsByCategory, products } from "@/lib/products";
@@ -72,6 +73,10 @@ export default async function ProductPage({
                 </div>
               </dl>
             </div>
+
+            {product.options && product.options.length > 0 && (
+              <ProductOptions options={product.options} />
+            )}
 
             <div className="flex flex-col sm:flex-row gap-3">
               <Link

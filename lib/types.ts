@@ -14,6 +14,11 @@ export interface Category {
   tone: [string, string];
 }
 
+export interface ProductOption {
+  name: string;
+  choices: string[];
+}
+
 export interface Product {
   slug: string;
   name: string;
@@ -26,4 +31,5 @@ export interface Product {
   tone: [string, string];
   isNew?: boolean;
   isSignature?: boolean;
+  options?: ProductOption[];
 }
