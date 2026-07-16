@@ -32,4 +32,8 @@ export interface Product {
   isNew?: boolean;
   isSignature?: boolean;
   options?: ProductOption[];
+  /** Main product photo shown on cards and the top of the product page. Falls back to a gradient swatch when absent. */
+  image?: string;
+  /** Long composited detail-page image(s) from the design team, rendered full-width below the main info. */
+  detailImages?: string[];
 }

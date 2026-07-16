@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import JewelSwatch from "@/components/JewelSwatch";
@@ -40,7 +41,18 @@ export default async function ProductPage({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16">
           <Reveal>
             <div className="aspect-square relative overflow-hidden">
-              <JewelSwatch tone={product.tone} className="w-full h-full" />
+              {product.image ? (
+                <Image
+                  src={product.image}
+                  alt={product.name}
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  priority
+                  className="object-cover"
+                />
+              ) : (
+                <JewelSwatch tone={product.tone} className="w-full h-full" />
+              )}
               {product.isNew && (
                 <span className="absolute top-4 left-4 bg-[#faf7f2] text-[#1a1a1a] text-[10px] tracking-[0.15em] uppercase px-3 py-1.5">
                   New
@@ -96,6 +108,21 @@ export default async function ProductPage({
             </div>
           </Reveal>
         </div>
+
+        {product.detailImages && product.detailImages.length > 0 && (
+          <Reveal className="mt-24 max-w-3xl mx-auto flex flex-col">
+            {product.detailImages.map((src, i) => (
+              // eslint-disable-next-line @next/next/no-img-element -- variable-height composited image, dimensions unknown ahead of time
+              <img
+                key={src}
+                src={src}
+                alt={`${product.name} 상세 이미지 ${i + 1}`}
+                loading="lazy"
+                className="w-full h-auto block"
+              />
+            ))}
+          </Reveal>
+        )}
 
         {related.length > 0 && (
           <div className="mt-28">
